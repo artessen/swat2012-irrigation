@@ -101,6 +101,7 @@
       integer :: flag, ii, j, jrch, jres, k
 !!      logical :: filecheck
       real :: cnv, vmma, vmm, vol, wtr_avail, wtrin, wtrout, xx
+      real :: dd, vmms, rtwtr0
 
 !! Clear variables
       cnv = 0.
@@ -109,6 +110,11 @@
       vol = 0.
       wtr_avail = 0.
       xx = 0.
+      dd = 0.
+      vmms = 0.
+      rtwtr0 = rtwtr
+      wtrin = 0.
+      wtrout = 0.
 
 !! Get identifier numbers
       jrch = 0
@@ -224,7 +230,11 @@
 		         !! Subtract irrigation from reach outflow
 		            if (ievent > 0) then
 		              do ii = 1, nstep
-		                hrtwtr(ii) = hrtwtr(ii) - xx
+		                !! Fixed: reduce each sub-daily step in proportion to the
+		                !! daily diversion (was: subtract the daily volume from every step)
+		                if (rtwtr0 > 1.e-6) then
+		                  hrtwtr(ii) = hrtwtr(ii) * rtwtr / rtwtr0
+		                end if
 		                hrtwtr(ii) = Max(0., hrtwtr(ii))
 		              end do
 		            end if
@@ -252,43 +262,57 @@
           !! ------------------------------------------------------------------------------------
 
           case (3)    !! Source --> Shallow aquifer ---------------------------------------------
-            cnv = 0.
-            do k = 1, nhru    !! Loop throughout HRUs to get total area of the shallow aquifer
+            !! Fixed: withdraw pro rata to the storage of each HRU in the
+            !! source subbasin, so that no HRU is overdrawn and the volume
+            !! removed equals the volume delivered (mass conservation)
+            vmms = 0.
+            do k = 1, nhru    !! Total water volume in the shallow aquifer (m^3)
               if (hru_sub(k) == irrno(j)) then
-                cnv = cnv + hru_ha(K) * 10.        !! Summing up all areas in the subbasin
+                vmms = vmms + shallst(k) * hru_ha(k) * 10.
               end if
             end do
-            vol = vmm * ((hru_ha(j) * 10.) / cnv)  !! Irrigation amount in mm for subbasin
-            do k = 1, nhru    !! Loop throughout HRUs to remove water from shallow aquifer
-              if (hru_sub(k) == irrno(j)) then
-                shallst(k) = shallst(k) - vol
-                if (shallst(k) < 0.) then    !! If source volume gets below zero, fix it
-                  vol = vol + shallst(k)
-                  shallst(k) = 0.
+            vol = vmm * hru_ha(j) * 10.   !! Requested volume (m^3)
+            xx = 0.                       !! Volume actually removed (m^3)
+            if (vmms > 1.e-6) then
+              do k = 1, nhru
+                if (hru_sub(k) == irrno(j)) then
+                  dd = vol * shallst(k) / vmms   !! Depth removed from HRU k (mm)
+                  dd = Min(dd, shallst(k))
+                  shallst(k) = shallst(k) - dd
+                  shallirr(k) = shallirr(k) + dd
+                  xx = xx + dd * hru_ha(k) * 10.
                 end if
-                shallirr(k) = shallirr(k) + vol
-              end if
-            end do
+              end do
+            end if
+            vmm = xx / (hru_ha(j) * 10.)  !! Depth delivered to HRU j (mm)
+            xx = 0.
           !! ------------------------------------------------------------------------------------
 
           case (4)   !! Source --> Deep aquifer -------------------------------------------------
-            cnv = 0.
-            do k = 1, nhru    !! Loop throughout HRUs to get total area of the deep aquifer
+            !! Fixed: withdraw pro rata to the storage of each HRU in the
+            !! source subbasin, so that no HRU is overdrawn and the volume
+            !! removed equals the volume delivered (mass conservation)
+            vmms = 0.
+            do k = 1, nhru    !! Total water volume in the deep aquifer (m^3)
               if (hru_sub(k) == irrno(j)) then
-                cnv = cnv + hru_ha(K) * 10.        !! Summing up all areas in the subbasin
+                vmms = vmms + deepst(k) * hru_ha(k) * 10.
               end if
             end do
-            vol = vmm * ((hru_ha(j) * 10.) / cnv)  !! Irrigation amount in mm for subbasin
-            do k = 1, nhru    !! Loop throughout HRUs to remove water from deep aquifer
-              if (hru_sub(k) == irrno(j)) then
-                deepst(k) = deepst(k) - vol
-                if (deepst(k) < 0.) then    !! If source volume gets below zero, fix it
-                  vol = vol + deepst(k)
-                  deepst(k) = 0.
+            vol = vmm * hru_ha(j) * 10.   !! Requested volume (m^3)
+            xx = 0.                       !! Volume actually removed (m^3)
+            if (vmms > 1.e-6) then
+              do k = 1, nhru
+                if (hru_sub(k) == irrno(j)) then
+                  dd = vol * deepst(k) / vmms   !! Depth removed from HRU k (mm)
+                  dd = Min(dd, deepst(k))
+                  deepst(k) = deepst(k) - dd
+                  deepirr(k) = deepirr(k) + dd
+                  xx = xx + dd * hru_ha(k) * 10.
                 end if
-                deepirr(k) = deepirr(k) + vol
-              end if
-            end do
+              end do
+            end if
+            vmm = xx / (hru_ha(j) * 10.)  !! Depth delivered to HRU j (mm)
+            xx = 0.
           !! ------------------------------------------------------------------------------------
 
         end select !! ===========================================================================
@@ -303,8 +327,12 @@
         call irrigate(flag, j, vmm)
 
      !! Check if HRU is a pothole
-        if (pot_fr(j) > 1.e-6) then
-          pot_vol(j) = pot_vol(j) + aird(j) / (10. * potsa(j))
+        !! Fixed: convert mm over the HRU to mm over the pothole area and
+        !! do not also pass the same water to the soil through aird
+        if (pot_fr(j) > 1.e-6 .and. potsa(j) > 1.e-6) then
+          pot_vol(j) = pot_vol(j) + aird(j) * hru_ha(j) * 10. /
+     &                 (10. * potsa(j))
+          aird(j) = 0.
         end if
 
      !! Advance irrigation operation number
@@ -373,14 +401,16 @@
 
      !! If irrigation source is reach, update reach specific parameters
 		    if (irrsc(j) == 1) then
-		      if (wtrin /= rtwtr .and. wtrin > 0.01) then
-		        sedrch  = sedrch  * rtwtr / wtrin
-		        rch_san = rch_san * rtwtr / wtrin
-		        rch_sil = rch_sil * rtwtr / wtrin
-		        rch_cla = rch_cla * rtwtr / wtrin
-		        rch_sag = rch_sag * rtwtr / wtrin
-		        rch_lag = rch_lag * rtwtr / wtrin
-		        rch_gra = rch_gra * rtwtr / wtrin
+		      !! Fixed: scale by outflow after / outflow before diversion
+		      !! (was: divided by outflow + storage before diversion)
+		      if (rtwtr0 /= rtwtr .and. rtwtr0 > 0.01) then
+		        sedrch  = sedrch  * rtwtr / rtwtr0
+		        rch_san = rch_san * rtwtr / rtwtr0
+		        rch_sil = rch_sil * rtwtr / rtwtr0
+		        rch_cla = rch_cla * rtwtr / rtwtr0
+		        rch_sag = rch_sag * rtwtr / rtwtr0
+		        rch_lag = rch_lag * rtwtr / rtwtr0
+		        rch_gra = rch_gra * rtwtr / rtwtr0
 		        if (sedrch  < 1.e-6) then
 		          sedrch  = 0.
 		          rch_san = 0.
@@ -392,7 +422,7 @@
 		        end if
 		        if (ievent > 0) then
 		          do ii = 1, nstep
-		            hsedyld(ii) = hsedyld(ii) * rtwtr / wtrin
+		            hsedyld(ii) = hsedyld(ii) * rtwtr / rtwtr0
 		          end do
 		        end if
 		      end if
