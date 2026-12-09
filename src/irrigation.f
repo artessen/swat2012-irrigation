@@ -111,13 +111,13 @@
       j = irr_hru
       
 !! Check if it is a scheduled or auto-irrigation operation
+!! Fixed: the two flags are tested independently against the requested
+!! type, so an active auto-irrigation operation no longer masks a
+!! scheduled irrigation event
       flag = 0
-      if (irr_flag(j) == 1) flag = 1   !! If scheduled irriation = 1
-      if (irra_flag(j) == 1) flag = 2  !! If auto-irriation = 2
-      if (flag == 0) return            !! If no flag is active, exit subroutine
-      
-!! Check if current irrigation type is the same as the one requested
-      if (flag /= irr_type) return
+      if (irr_type == 1 .and. irr_flag(j) == 1) flag = 1   !! Scheduled irrigation
+      if (irr_type == 2 .and. irra_flag(j) == 1) flag = 2  !! Auto-irrigation
+      if (flag == 0) return            !! Nothing to do for this type
       
 !! Get irrigation source code and irrigation source location
 			if (flag == 1) then      !! If scheduled irrigation
@@ -130,6 +130,12 @@
 			
 !! Check if current HRU irrsc is the same as the one requested
       if (irr_scode /= 0 .and. irrsc(j) /= irr_scode) return
+
+!! Fixed: for reach and reservoir sources, act only when the object being
+!! routed (inum1) is the source, so that a scheduled event is not consumed
+!! by the routing command of another reach or reservoir
+      if ((irrsc(j) == 1 .or. irrsc(j) == 2) .and.
+     &     irrno(j) /= inum1) return
       
 !! Proceed with irrigation operation
       if (flag == 1) then      !! Scheduled irrigation

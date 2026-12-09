@@ -233,6 +233,7 @@
 !! remove water from reach for irrigation
 !!    call irr_rch                                                      !!Removed by A. H. Essenfelder, 02/12/2015
       do k = 1, nhru 
+        call irrigation(1, 1, k)  !! Scheduled irrigation - Source reach only - k HRU (fixed: was never called)
         call irrigation(2, 1, k)  !! Auto-irrigation - Source reach only - k HRU
       end do
 

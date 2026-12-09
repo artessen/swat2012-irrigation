@@ -237,6 +237,7 @@
         !! Adjust Reservoir Storage for Irrigation Diversions
 !!      call irr_res                                                    !!Removed by A. H. Essenfelder, 02/12/2015
         do k = 1, nhru 
+        	call irrigation(1, 2, k)  !! Scheduled irrigation - Source reservoir only - k HRU (fixed: was never called)
         	call irrigation(2, 2, k)  !! Auto-irrigation - Source reservoir only - k HRU
         end do
       zz=varoute(19,inum2)
