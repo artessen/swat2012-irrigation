@@ -1,0 +1,6 @@
+*.o
+*.mod
+build/
+swat_*
+!swat_*.f
+*.exe
