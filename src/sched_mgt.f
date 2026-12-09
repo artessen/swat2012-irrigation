@@ -72,6 +72,9 @@
 	      irr_flag(ihru) = 1
             
             if (irrefm(ihru) < 1.e-6) irrefm(ihru)=1.0
+            !! Fixed: accept efficiency given in percent (0-100)
+            if (irrefm(ihru) > 1.) irrefm(ihru) = irrefm(ihru) / 100.
+            irrefm(ihru) = Min(irrefm(ihru), 1.)
             if (irr_sc(j) <= 0) irr_sc(j) = irrsc(j)
             if (irr_no(j) <= 0) irr_no(j) = irrno(j)
             if (irr_no(j) <= 0) irr_no(j) = hru_sub(j)
@@ -223,8 +226,11 @@
             if (irr_noa(j) <= 0) irr_noa(j) = irrno(j)
             if (irr_noa(j) <= 0) irr_noa(j) = hru_sub(j)
             if (wstrs_id(j) <= 0) wstrs_id(j) = 1     
-            if (irr_eff(j) > 1.) irr_eff(j) = 0.
-            if (irr_eff(j) == 0.) irr_eff(j) = 1.
+            !! Fixed: IRR_EFF is documented as 0-100; values above 1 were
+            !! silently reset to 1.0 (100 %). Interpret them as percent.
+            if (irr_eff(j) > 1.) irr_eff(j) = irr_eff(j) / 100.
+            irr_eff(j) = Min(irr_eff(j), 1.)
+            if (irr_eff(j) <= 0.) irr_eff(j) = 1.
             if (irr_mx(j) < 1.e-6) irr_mx(j) = 25.4
             if (irr_sca(j) <= 0) irr_sca(j) = irrsc(j)
             irra_flag(ihru) = 1
