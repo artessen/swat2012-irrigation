@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article below and this repository."
+title: "SWAT2012 with a mass-conserving irrigation process"
+authors:
+  - family-names: "Hrast Essenfelder"
+    given-names: "Arthur"
+license: LGPL-2.1-or-later
+repository-code: "https://github.com/artessen/swat2012-irrigation"
+preferred-citation:
+  type: article
+  title: "Rationalizing Systems Analysis for the Evaluation of Adaptation Strategies in Complex Human-Water Systems"
+  authors:
+    - family-names: "Essenfelder"
+      given-names: "Arthur H."
+    - family-names: "Pérez-Blanco"
+      given-names: "C. Dionisio"
+    - family-names: "Mayer"
+      given-names: "Alex S."
+  journal: "Earth's Future"
+  volume: 6
+  issue: 9
+  start: 1181
+  end: 1206
+  year: 2018
+  doi: "10.1029/2018EF000826"
