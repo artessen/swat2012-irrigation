@@ -12,6 +12,7 @@
 !!    heds(:)     |NA            |column titles in HRU output files
 !!    hedwtr(:)   |NA            |column titles in HRU impoundment output
 !!                               |file
+!!    hedirr(:)   |NA            |column titles in IRR output file
 !!    icolb(:)    |none          |space number for beginning of column in 
 !!                               |subbasin output file
 !!    icolr(:)    |none          |space number for beginning of column in
@@ -182,6 +183,11 @@
       write(77779,'(5a6,30a12)') 'year', 'day','sub','RInum',
      & 'inflw(m3)','qbypass(m3)','pmpflw(m3)','pmpflw(m3)','sedin(kg)',
      & 'sbypass(kg)','pmpsed(kg)'
+     
+!! write headings to output.irr IRR output file                         !! Added by Arthur Hrast Essenfelder 28/04/2017
+      if (iirr == 1) then
+        write (33,1033) (hedirr(j), j = 1, 20)
+      end if
 
       return
  1000 format ('1',/t5,a80,t105,2(i2,'/'),i4,5x,2(i2,':'),i2)
@@ -191,6 +197,7 @@
  1021  format (//'LULC  HRU       GIS  SUB  MGT MO DA   YR',            
      &'   AREAkm2', 79(a10))	   
  1030 format (//6x,' SUB      GIS  MON   AREAkm2',24(a10))
+ 1033 format (20(a8))                                                   !! Added by Arthur Hrast Essenfelder 28/04/2017
  1040 format (//7x,'RCH      GIS   MON     AREAkm2',56a12)
  1041 format (//7x,'RCH      GIS   DAY   DET     AREAkm2',56a12)    
  1050 format (//6x,'     RES  MON',41a12)

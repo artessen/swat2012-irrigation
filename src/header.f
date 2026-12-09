@@ -12,6 +12,7 @@
 !!    heds(:)     |NA            |column titles in HRU output file
 !!    hedwtr(:)   |NA            |column titles in HRU impoundment output 
 !!                               |file
+!!    hedirr(:)   |NA            |column titles in IRR output file
 !!    icolb(:)    |none          |space number for beginning of column in
 !!                               |subbasin output file
 !!    icolr(:)    |none          |space number for beginning of column in
@@ -128,6 +129,13 @@
      &           "  POTPCPmm","  POT_INmm","OSED_It/ha","  POTEVPmm",   
      &           "  POTSEPmm"," POT_OUTmm","OSED_Ot/ha"," POTVOLm^3",   
      &           "  POT_SAha","HRU_SURQmm","PLANT_ETmm"," SOIL_ETmm"/)
+
+!!    column headers for IRR output file                                !! Added by Arthur Hrast Essenfelder 28/04/2017
+      hedirr = (/"    SUB,","    HRU,","   YEAR,","  MONTH,",
+     &           "    DAY,","HRUarea,","    IRR,","PHUbase,",
+     &           "     SW,"," DIVMAX,","  IRRmx,"," IRRtot,",
+     &           " IRRfld,","IRRsrfq,"," IRRshl,","  IRRsc,",
+     &           "  IRRno,"," IRReff,","IRRsqrt,","   WTRst"/)
 
       return
       end                                           

@@ -225,6 +225,9 @@
 
 !! septic changes added 1/28/09 gsm
       allocate (qird(mhru))
+      allocate (lird(mhru))                                             !!Included by Arthur Hrast Essenfelder, 01/10/15
+      allocate (tird(mhru))                                             !!Included by Arthur Hrast Essenfelder, 01/10/15
+      allocate (sirr(mhru))                                             !!Included by Arthur Hrast Essenfelder, 01/10/15
      
 !!    arrays which contain data related to channels
       allocate (algae(mch))
@@ -353,6 +356,7 @@
       allocate (daylmn(msub))
       allocate (drydep_no3(msub))
       allocate (drydep_nh4(msub))
+      
       
 !!!   atmospheric deposition by month
       allocate (rcn_mo(motot,msub))
@@ -880,6 +884,9 @@
 
 !!    arrays which contain data related to HRUs
       allocate (aairr(mhru))
+      allocate (alirr(mhru))                                            !!Included by Arthur Hrast Essenfelder, 01/10/15
+      allocate (aqirr(mhru))                                            !!Included by Arthur Hrast Essenfelder, 01/10/15
+      allocate (atirr(mhru))                                            !!Included by Arthur Hrast Essenfelder, 01/10/15
       allocate (afrt_surface(mhru))
       allocate (aird(mhru))
       allocate (alpha_bf(mhru))

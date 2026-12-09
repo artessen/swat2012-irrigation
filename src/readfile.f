@@ -762,6 +762,12 @@
 !     & 6x,'conc_n',4x,'con_nirr',6x,'nsetlr',5x,'theta_n',7x,'tmpav',
 !     & 6x,'nitrok',/,15x,'m3',12x,'kg',12x,'ha',9x,'kg/m3',5x,'kg/m3',
 !     & 9x,'--',9x,'--',12x,'deg c',6x,'--')
+
+!! Code for output.irr file
+      if (iirr == 1) then                                               !! Added by Arthur Hrast Essenfelder 28/04/2017
+        open (33,file="output.irr")
+      end if
+
       close (101)
       return
 

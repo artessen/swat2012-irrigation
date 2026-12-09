@@ -75,19 +75,19 @@
             if (irr_sc(j) <= 0) irr_sc(j) = irrsc(j)
             if (irr_no(j) <= 0) irr_no(j) = irrno(j)
             if (irr_no(j) <= 0) irr_no(j) = hru_sub(j)
-            if (irr_sc(ihru) > 2) then    !! reach and res flag ??
-              call irrsub
+            if (irr_sc(ihru) > 2) then
+              call irrigation(1, irr_sc(j), j)     !! Schd-irrigation - Edited by A. H. Essenfelder, 02/12/2015
             endif
             
-            if (imgt ==1) then
-              write (143, 1002) subnum(j), hruno(j), iyr, i_mo, 
-     *        iida, hru_km(j), "        ",
-     *        "IRRIGATE", phubase(j), phuacc(j), sol_sw(j),bio_ms(j), 
-     *        sol_rsd(1,j), sol_sumno3(j),sol_sumsolp(j),irramt(j),
-     *        irr_sc(j), irr_no(j)
-1002  format (a5,1x,a4,3i6,1x,e10.5,1x,2a15,7f10.2,10x,f10.2,70x,2i7)
-             
-            end if
+!!            if (imgt ==1) then
+!!              write (143, 1002) subnum(j), hruno(j), iyr, i_mo, 
+!!     *        iida, hru_km(j), "        ",
+!!     *        "IRRIGATE", phubase(j), phuacc(j), sol_sw(j),bio_ms(j), 
+!!     *        sol_rsd(1,j), sol_sumno3(j),sol_sumsolp(j),irramt(j),
+!!     *        irr_sc(j), irr_no(j)
+!!1002  format (a5,1x,a4,3i6,1x,e10.5,1x,2a15,7f10.2,10x,f10.2,70x,2i7)
+!!             
+!!            end if
             
           
           case (3)   !! fertilizer operation

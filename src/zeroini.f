@@ -34,6 +34,7 @@
       basorgpf = 0.
       basorgpi = 0.
       calfile = ""
+      cdn = 0.                                                          !! Added by Arthur Hrast Essenfelder, 04/05/2017
       chla_subco = 0.       !CB 12/2/09
       cmn = 0.
       cncoef = 0.
@@ -82,6 +83,8 @@
       itotr = 0
       itots = 0
       iwatable = 0
+      iwetile = 0                                                       !! Added by Arthur Hrast Essenfelder, 04/05/2017
+      iwetgw = 0                                                        !! Added by Arthur Hrast Essenfelder, 04/05/2017
       iwq = 0
       iyr = 0
       k_l = 0.
@@ -149,6 +152,7 @@
       smfmx = 0.
       smtmp = 0.
       smxco = 0.      !CB 12/2/09
+      sdnco = 0.                                                        !! Added by Arthur Hrast Essenfelder, 04/05/2017
       sno3up = 0.
       sno50cov = 0.
       snocov1 = 0.

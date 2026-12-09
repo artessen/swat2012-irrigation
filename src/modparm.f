@@ -52,7 +52,7 @@
       real :: wshd_resv, wshd_ressed, basno3i, basorgni, basminpi, wdlpq
       real :: basorgpi, peakr, pndsedin, sw_excess, albday, wglpq, wdps
       real :: wtabelo, timp, tilep, wt_shall
-      real :: sq_rto
+      real :: irreff, sq_rto                                            !! Edited by Arthur Hrast Essenfelder, 01/10/15
       real :: tloss, inflpcp, snomlt, snofall, fixn, qtile, crk, latlyr
       real :: pndloss, wetloss,potloss, lpndloss, lwetloss
       real :: sedrch, fertn, sol_rd, cfertn, cfertp, sepday, bioday
@@ -107,6 +107,7 @@
 	  real :: drain_co_bsn, pc_bsn, latksatf_bsn 
 !    Drainmod tile equations  01/2006
       integer :: i_subhw, imgt, idlast, iwtr, ifrttyp, mo_atmo, mo_atmo1
+      integer :: iirr                                                   !!Added by Essenfelder, 28/04/2017
       integer :: ifirstatmo, iyr_atmo, iyr_atmo1, matmo
       integer :: mrg, mch, mcr, mpdb, mcrdb, mfdb, mhru, mhyd, mfcst
       integer :: mnr, myr, mcut, mgr, msubo, mrcho, isubwq, ffcst
@@ -315,7 +316,8 @@
       real, dimension (:), allocatable :: sub_tileno3     
       real, dimension (:), allocatable :: sub_solp,sub_subp,sub_etday
       real, dimension (:), allocatable :: sub_wyld,sub_surfq,sub_elev
-      real, dimension (:), allocatable :: qird
+      real, dimension (:), allocatable :: aird, lird, qird, tird        !!Included by Arthur Hrast Essenfelder, 01/10/15
+      character(len=8), dimension(:), allocatable :: sirr               !!Included by Arthur Hrast Essenfelder, 01/10/15
       real, dimension (:), allocatable :: sub_gwq,sub_sep,sub_chl
       real, dimension (:), allocatable :: sub_cbod,sub_dox,sub_solpst
       real, dimension (:), allocatable :: sub_sorpst,sub_yorgn,sub_yorgp
@@ -508,9 +510,10 @@
       real, dimension (:), allocatable :: tmx,tmn,rsdin,tmp_hi,tmp_lo
       real, dimension (:), allocatable :: rwt,olai,usle_k,tconc,hru_rmx
       real, dimension (:), allocatable :: usle_cfac,usle_eifac
-      real, dimension (:), allocatable :: anano3,aird,t_ov,sol_sumfc
+      real, dimension (:), allocatable :: anano3,t_ov,sol_sumfc         !!Edited by Arthur Hrast Essenfelder, 01/10/15
       real, dimension (:), allocatable :: sol_avpor,usle_mult,wet_orgp
-      real, dimension (:), allocatable :: aairr,cht,u10,rhd
+      real, dimension (:), allocatable :: cht,u10,rhd                   !!Edited by Arthur Hrast Essenfelder, 01/10/15
+      real, dimension (:), allocatable :: aairr, alirr, aqirr, atirr    !!Included by Arthur Hrast Essenfelder, 01/10/15
       real, dimension (:), allocatable :: shallirr,deepirr,lai_aamx
       real, dimension (:), allocatable :: canstor,ovrlnd,ch_l1,wet_no3
       real, dimension (:), allocatable :: irr_mx, auto_wstr
@@ -658,6 +661,7 @@
 !!    adding qtile to output.hru write 3/2/2010 gsm  increased heds(70) to heds(71)
       character(len=13) :: heds(79),hedb(24),hedr(46),hedrsv(41)
       character(len=13) :: hedwtr(40)
+      character(len=8) :: hedirr(20)                                    !!Added by Arthur Hrast Essenfelder, 28/04/2017
       character(len=4) :: title(60), cpnm(5000)
       character(len=17), dimension(50) :: fname
 ! measured input files

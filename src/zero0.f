@@ -34,6 +34,7 @@
       isnow = 0
       imgt = 0
       iwtr = 0
+      iirr = 1                                                          !!Added by Essenfelder, 28/04/2017
 
 
 !!    initialize mike van liew variables from .bsn file
@@ -491,6 +492,7 @@
       sed_con = 0.
       sepcrk = 0.
       sq_rto = 0.
+      irreff = 0.                                                       !! Edited by Arthur Hrast Essenfelder, 01/10/15
       sol_clay = 0. 
 !    Drainmod tile equations  01/2006 
       stmaxd = 0.

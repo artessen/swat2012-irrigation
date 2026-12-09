@@ -214,8 +214,10 @@
          
         !! perform management operations
         if (yr_skip(j) == 0) call operatn
-          
-        if (auto_wstr(j) > 1.e-6 .and. irrsc(j) > 2) call autoirr       
+               
+        if (auto_wstr(j) > 1.e-6 .and. irr_sca(j) > 2) then             !!Edited by A. H. Essenfelder, 02/12/2015
+          call irrigation(2, irr_sca(j), j)  !! Auto-irrigation
+        end if
         
         !! perform soil water routing
         call percmain

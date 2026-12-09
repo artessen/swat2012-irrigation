@@ -11,6 +11,9 @@
 
 !! reset output arrays/variables
       aairr = 0.
+      alirr = 0. !!Included by Essenfelder, 01/10/15
+      aqirr = 0. !!Included by Essenfelder, 01/10/15
+      atirr = 0. !!Included by Essenfelder, 01/10/15
       basminpf = 0.
       basno3f = 0.
       basorgnf = 0.
@@ -261,7 +264,9 @@
       twash = 0.
       zdb = 0.
       aird = 0.
-
+      lird = 0.  !!Included by Essenfelder, 01/10/15
+      qird = 0.  !!Included by Essenfelder, 01/10/15
+      tird = 0.  !!Included by Essenfelder, 01/10/15
       gw_q = 0.
       shallst = 0.
       shallst = orig_shallst

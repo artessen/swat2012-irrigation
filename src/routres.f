@@ -235,7 +235,10 @@
      &              (i_mo >= mores(jres) .and. iyr == iyres(jres))) then
 
         !! Adjust Reservoir Storage for Irrigation Diversions
-        call irr_res
+!!      call irr_res                                                    !!Removed by A. H. Essenfelder, 02/12/2015
+        do k = 1, nhru 
+        	call irrigation(2, 2, k)  !! Auto-irrigation - Source reservoir only - k HRU
+        end do
       zz=varoute(19,inum2)
         !! perform reservoir water/sediment balance
         if(ievent == 0) then		!! urban modeling by J.Jeong
